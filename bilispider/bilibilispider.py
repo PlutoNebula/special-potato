@@ -9,15 +9,9 @@ from urllib.parse import quote
 import pymysql
 
 
-conn= pymysql.connect(
-        host='localhost',
-        user='root',
-        password='62266211pP',
-        database='bili',
-        charset='utf8mb4',
-        cursorclass=pymysql.cursors.DictCursor
-    )
-cursor = conn.cursor()
+
+
+
 _IDX = [46,47,18,2,53,8,23,32,15,50,10,31,58,3,45,35,27,43,5,49,33,9,42,19,29,28,14,39,12,38,41,13,37,48,7,16,24,55,40,61,26,17,0,1,60,51,30,4,22,25,54,21,56,59,6,63,57,62,11,36,20,34,44,52]
 
 def build_mixin_key(img_url: str, sub_url: str) -> str:
@@ -97,6 +91,16 @@ def get_num(author_id):
 
     
 def main_spider(author_id,num=1):
+    from load import password,db_name
+    conn= pymysql.connect(
+        host='localhost',
+        user='root',
+        password= f"{password}", 
+        database= f"{db_name}",
+        charset='utf8mb4',
+        cursorclass=pymysql.cursors.DictCursor
+    )
+    cursor = conn.cursor()
     mmm=1
     numm=num
     VIDEO_SPACE = f'https://space.bilibili.com/{author_id}/upload/video'
@@ -144,7 +148,7 @@ def main_spider(author_id,num=1):
         vlist = js["data"]["list"]["vlist"]
         
         for v in vlist:
-            if num<=get_num(author_id)and mmm>=numm:
+            if num<=get_num(author_id) and mmm>=numm:
                 
                 title = v["title"]
                 author= v["author"]
